@@ -25,7 +25,9 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
-  padding-bottom: 92px;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
 a {
@@ -104,7 +106,15 @@ a:hover {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   transition: all 0.2s ease;
+}
+
+.nav-ico {
+  font-size: 0.95rem;
+  line-height: 1;
 }
 
 .nav-btn:hover {
@@ -673,16 +683,26 @@ a:hover {
   transform: translateX(-50%) translateY(0);
 }
 
-/* Mobile bottom nav */
+/* Mobile bottom nav & iPhone 15 Pro / iOS Safari optimizations */
 @media (max-width: 720px) {
+  .app-header {
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 14px 14px;
+  }
+
+  .brand h1 {
+    font-size: 1.06rem;
+  }
+
   .nav-tabs {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
     margin: 0;
-    padding: 8px 6px;
-    background: var(--surface);
+    padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-top: 1px solid var(--border);
     box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
     z-index: 30;
@@ -691,18 +711,45 @@ a:hover {
   }
 
   .nav-btn {
-    padding: 7px 6px;
-    font-size: 0.74rem;
+    padding: 6px 2px;
+    min-height: 46px;
+    font-size: 0.72rem;
     border: none;
+    border-radius: 10px;
     flex: 1;
-    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    background: transparent;
   }
 
-  .app-header {
-    padding: 14px 14px 16px;
+  .nav-btn.active {
+    background: var(--surface-alt);
+    color: var(--primary);
+    box-shadow: none;
   }
 
-  .brand h1 {
-    font-size: 1.06rem;
+  .nav-ico {
+    font-size: 1.08rem;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input/select focus */
+  .search-input,
+  .select-input {
+    font-size: 16px;
+  }
+
+  .word-popover {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    width: calc(100vw - 24px);
+  }
+
+  .toast {
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .card {
+    padding: 16px;
   }
 }
