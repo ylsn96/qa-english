@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinical QA 英语学习站 · GCP 专属</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Clinical QA 英语学习站</h1>
+        <p>药物临床试验 QA（GCP）专属 · 160 词库 · 站内文书点词查义 · 抗加班碎片化</p>
+      </div>
+      <div class="streak-pill" id="streakBadge">累计打卡 0 天</div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" aria-label="主导航">
+    <button class="nav-btn active" data-tab="today">今日5分钟</button>
+    <button class="nav-btn" data-tab="vocab">GCP词卡</button>
+    <button class="nav-btn" data-tab="reading">文书精读</button>
+    <button class="nav-btn" data-tab="templates">邮件模板</button>
+    <button class="nav-btn" data-tab="practice">AI陪练</button>
+    <button class="nav-btn" data-tab="roadmap">阶段路线</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: TODAY -->
+    <section id="tab-today" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">今日弹性打卡 <span id="todayDateLabel" class="badge"></span></h2>
+          </div>
+          <span id="todayStatusBadge" class="badge">待打卡</span>
+        </div>
+
+        <div class="mode-switch">
+          <button class="mode-btn active" id="btnModeStandard" data-mode="standard">标准碎片日（20–30 min）</button>
+          <button class="mode-btn" id="btnModeOvertime" data-mode="overtime">加班保底日（5 min 保底）</button>
+        </div>
+
+        <div id="modeTip" class="mode-tip"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <span style="font-size:0.84rem;font-weight:600;color:var(--text-muted);">今日自由选修菜单（共 10+ 项可任选，点击右侧直达练习）：</span>
+          <button class="btn btn-sm" id="btnShowAllMenu">展开全部 10 项</button>
+        </div>
+
+        <ul id="dailyChecklist" class="check-list"></ul>
+
+        <div class="custom-task-bar">
+          <input type="text" id="customTaskInput" class="search-input" placeholder="添加今日自定义小目标（如：写一封英文排期邮件）..." />
+          <button class="btn btn-primary btn-sm" id="btnAddCustomTask">+ 添加</button>
+        </div>
+      </div>
+
+      <div class="card" id="microTextCard">
+        <div class="card-header">
+          <div>
+            <span id="microTag" class="badge"></span>
+            <h2 class="card-title" id="microTitle" style="margin-top:6px;"></h2>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btnToggleZh">隐藏/显示中文</button>
+            <button class="btn btn-sm" id="btnPrevMicro">← 上一张</button>
+            <button class="btn btn-sm btn-primary" id="btnNextMicro">下一张 →</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <p id="microScenario" style="font-size:0.86rem;color:var(--text-muted);flex:1;"></p>
+          <select id="microJumpSelect" class="select-input" style="padding:5px 8px;font-size:0.8rem;"></select>
+        </div>
+        <p style="font-size:0.78rem;color:var(--primary);margin-bottom:8px;">💡 提示：下方英文句子中带下划线的生词均可直接点击查释义与收藏。</p>
+        <div id="microSentences"></div>
+        <div id="microPhrases" class="phrase-chips"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCAB -->
+    <section id="tab-vocab" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">临床试验 QA 核心词库（160 高频词）</h2>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin-top:2px;">
+              100% 聚焦 GCP / 检查计划 / TMF / PD / CAPA / 出差日常，已排除生产 GMP 词汇。
+            </p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btnToggleFlashcard">切换：翻卡背词模式</button>
+            <button class="btn btn-primary btn-sm" id="btnExportAnki">导出 Anki CSV</button>
+          </div>
+        </div>
+
+        <div class="vocab-controls">
+          <input type="text" id="vocabSearch" class="search-input" placeholder="搜索英文术语、缩写或中文..." />
+          <select id="vocabCategory" class="select-input">
+            <option value="ALL">全部分类 (160词)</option>
+            <option value="检查与稽查计划">检查与稽查计划 (25)</option>
+            <option value="GCP与法规基础">GCP与法规基础 (22)</option>
+            <option value="临床运营与文档">临床运营与文档 (28)</option>
+            <option value="医学与药物警戒">医学与药物警戒 (25)</option>
+            <option value="稽查发现与CAPA">稽查发现与CAPA (22)</option>
+            <option value="邮件与会议高频词">邮件与会议高频词 (20)</option>
+            <option value="出差与日常社交">出差与日常社交 (18)</option>
+            <option value="STARRED">★ 仅看我的生词星标</option>
+            <option value="UNMASTERED">仅看未掌握</option>
+          </select>
+        </div>
+
+        <div id="vocabStats" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;"></div>
+
+        <!-- Flashcard Mode View -->
+        <div id="flashcardView" class="flashcard-wrap hidden"></div>
+
+        <!-- Grid Mode View -->
+        <div id="vocabGrid" class="vocab-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: IN-APP READING ROOM -->
+    <section id="tab-reading" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">站内文书精读馆（点击生词即查释义）</h2>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin-top:2px;">
+              6 篇真实风格临床 QA 文书/行业文章直接内嵌在网页中，无需跳转外链！点击任意带虚线下划线的英文单词即可弹出中文释义、听发音、一键加入生词本。
+            </p>
+          </div>
+          <span id="readingProgressBadge" class="badge">已精读 0/6</span>
+        </div>
+
+        <div id="readingTabs" class="reading-pill-bar"></div>
+      </div>
+
+      <div class="card" id="readingArticleCard"></div>
+    </section>
+
+    <!-- TAB 4: TEMPLATES -->
+    <section id="tab-templates" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">高频邮件 & 检查计划沟通模板</h2>
+          <select id="templateCategory" class="select-input">
+            <option value="ALL">全部场景</option>
+            <option value="检查与稽查计划">检查与稽查计划</option>
+            <option value="稽查报告与CAPA">稽查报告与CAPA</option>
+            <option value="跨国协作与核查">跨国协作与核查</option>
+          </select>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);">
+          点击「一键复制」即可直接粘贴到邮件客户端，替换 <code>[...]</code> 中的项目信息即可发出。
+        </p>
+      </div>
+      <div id="templatesContainer"></div>
+    </section>
+
+    <!-- TAB 5: AI PRACTICE & PODCASTS -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">AI 语音陪练 Prompt 库（豆包 / ChatGPT 直接用）</h2>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:4px;">
+          睡前或下班花 5 分钟，复制下方任意 Prompt 发送给 AI 并开启语音模式，零社交压力开口练。
+        </p>
+      </div>
+      <div id="promptsContainer"></div>
+
+      <div class="card">
+        <h2 class="card-title">通勤磨耳朵播客清单（不查词，抓大意）</h2>
+        <div id="podcastsContainer" style="margin-top:10px;display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: ROADMAP -->
+    <section id="tab-roadmap" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">阶段式进阶说明（无截止日期焦虑）</h2>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:6px;">
+          按「基础夯实 → 实战突破 → 巩固备战」三阶段推进，不设死期。勾选每阶段的里程碑自测项，达标后自然进入下一阶段即可。
+        </p>
+      </div>
+      <div id="roadmapContainer"></div>
+    </section>
+  </main>
+
+  <!-- Floating Click-to-Define Word Popover -->
+  <div id="wordPopover" class="word-popover hidden" role="dialog" aria-label="生词释义">
+    <div class="word-popover-head">
+      <div>
+        <span id="popWord" class="pop-word"></span>
+        <span id="popSub" class="pop-sub"></span>
+      </div>
+      <button class="pop-close" id="popCloseBtn" title="关闭">✕</button>
+    </div>
+    <div id="popZh" class="pop-zh"></div>
+    <div id="popEx" class="pop-ex"></div>
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-sm" id="popSpeakBtn">🔊 朗读</button>
+      <button class="btn btn-sm btn-primary" id="popStarBtn">☆ 加入生词本</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="reading_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
